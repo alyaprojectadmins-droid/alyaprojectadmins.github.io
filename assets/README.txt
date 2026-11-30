@@ -1,0 +1,1 @@
+Los tutoriales se enlazan desde js/config.js en tutorialVideos. Para cada tutorial configura video con un enlace MP4/WebM o YouTube y youtube con el enlace alternativo del vídeo o del canal. La web no carga vídeos de ejemplo ni permite elegir vídeos arbitrarios.
