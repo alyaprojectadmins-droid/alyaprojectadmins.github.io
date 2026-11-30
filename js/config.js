@@ -13,7 +13,7 @@ window.ALyaConfig = {
     suggestions: "https://docs.google.com/forms/d/e/1FAIpQLSfBCbaUo7Bimqpnn77z66fUWqa1z5WizRlLvosYUICtIx-EDw/viewform?usp=publish-editor",
     reports: "https://docs.google.com/forms/d/e/1FAIpQLSfXZLMP2MTEoyczosjTFrFIf6yEzKKv5nMRMOUmCFW6asfA4Q/viewform?usp=publish-editor",
     support: "https://chat.whatsapp.com/Emgtn7ZRHTTKJ24AD97k0x?s=cl&p=a&iam=2",
-    "support-whatsapp": "https://chat.whatsapp.com/Emgtn7ZRHTTKJ24AD97k0x?s=cl&p=a&iam=2",
+    "support-whatsapp": "https://wa.me/573187787966",
     paypal: ""
   },
   supportWhatsAppNumber: "573187787966",
