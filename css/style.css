@@ -234,3 +234,50 @@ body.intro-active{overflow:hidden!important;height:100%;touch-action:pan-y}
 @media(max-width:760px){.message-panel{grid-template-columns:1fr;gap:18px}.alya-message{padding-top:18px;padding-bottom:32px}.message-copy h2{font-size:29px}.message-player{padding:15px}}
 @media(max-height:540px){#introScreen .intro-content{gap:8px;padding:10px}#introScreen .intro-logo-wrap{width:82px;height:82px}#introScreen .intro-content h1{font-size:30px}#introScreen .intro-subline{font-size:10px}#introScreen .intro-skip-btn{margin-top:5px;padding:9px 20px}}
 @media(prefers-reduced-motion:reduce){#introScreen:before,#introScreen:after,#introScreen .intro-logo-wrap:before,#introScreen .intro-logo-wrap:after,.message-panel:before,.message-decoration span,.alya-art:before,.phone-clean:after,.story-gallery:before,.history-gallery:before,.developer-photo:after{animation:none!important}}
+
+
+/* ===== Actualización de galería v6.1: imágenes coherentes + visor ampliado ===== */
+.phone-screen,.story-gallery img,.history-gallery img{cursor:zoom-in;transition:transform .28s ease,filter .28s ease,box-shadow .28s ease}
+.phone-screen:focus-visible,.story-gallery img:focus-visible,.history-gallery img:focus-visible{outline:2px solid var(--pink);outline-offset:4px}
+.story-gallery img,.history-gallery img{
+ border:1px solid rgba(225,164,226,.25);
+ border-radius:18px;
+ background:linear-gradient(145deg,rgba(48,30,67,.94),rgba(28,20,45,.96));
+ padding:8px;
+ box-shadow:0 12px 30px rgba(5,3,16,.22),inset 0 0 22px rgba(218,155,226,.045);
+}
+.story-gallery img:hover,.history-gallery img:hover{transform:translateY(-3px);filter:brightness(1.06);box-shadow:0 16px 34px rgba(9,4,24,.32),0 0 22px rgba(211,139,218,.16)}
+.history-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch}
+.history-gallery img{width:100%;height:300px;object-fit:cover;object-position:center;border-radius:20px}
+.history-gallery img[alt*="Logo"]{object-fit:contain;padding:16px}
+.app-gallery img{height:250px;object-fit:contain;padding:9px}
+.image-lightbox[hidden]{display:none!important}
+.image-lightbox{
+ position:fixed;inset:0;z-index:10000;display:flex;flex-direction:column;align-items:center;justify-content:center;
+ gap:14px;padding:58px 18px 24px;background:rgba(8,5,19,.88);backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px);
+ animation:lightboxFade .2s ease both;
+}
+.lightbox-image{
+ display:block;max-width:min(92vw,1000px);max-height:78vh;width:auto;height:auto;object-fit:contain;
+ border:1px solid rgba(237,174,228,.42);border-radius:20px;padding:7px;
+ background:linear-gradient(145deg,rgba(43,29,62,.96),rgba(20,15,37,.98));
+ box-shadow:0 0 35px rgba(208,131,220,.2),0 22px 70px rgba(0,0,0,.45);
+}
+.lightbox-caption{margin:0;color:#f3d9ef;text-align:center;font-size:13px;line-height:1.5}
+.lightbox-close{
+ position:absolute;top:calc(14px + env(safe-area-inset-top));right:16px;width:44px;height:44px;border-radius:50%;
+ border:1px solid rgba(238,174,229,.4);background:rgba(44,29,63,.88);color:#ffe5f7;font-size:30px;line-height:1;cursor:pointer;
+ box-shadow:0 0 18px rgba(216,139,219,.18)
+}
+.lightbox-close:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+body.lightbox-open{overflow:hidden}
+@keyframes lightboxFade{from{opacity:0}to{opacity:1}}
+@media(max-width:760px){
+ .history-gallery{gap:11px}
+ .history-gallery img{height:210px;padding:6px;border-radius:16px}
+ .app-gallery img{height:165px;padding:5px}
+ .image-lightbox{padding:58px 12px 22px}
+ .lightbox-image{max-width:96vw;max-height:76vh;border-radius:15px;padding:5px}
+ .lightbox-close{right:12px}
+}
+@media(prefers-reduced-motion:reduce){.image-lightbox{animation:none}.phone-screen,.story-gallery img,.history-gallery img{transition:none}}
