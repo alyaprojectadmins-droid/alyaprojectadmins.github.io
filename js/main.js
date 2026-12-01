@@ -271,4 +271,52 @@
   }
   resize();addEventListener("resize",resize);draw();
  }
+
+ // Visor de imágenes: amplía las capturas de la app y las imágenes de historia.
+ const zoomableImages=document.querySelectorAll(".phone-screen,.story-gallery img,.history-gallery img");
+ if(zoomableImages.length){
+  const lightbox=document.createElement("div");
+  lightbox.className="image-lightbox";
+  lightbox.setAttribute("role","dialog");
+  lightbox.setAttribute("aria-modal","true");
+  lightbox.setAttribute("aria-label","Vista ampliada de imagen");
+  lightbox.hidden=true;
+  lightbox.innerHTML='<button class="lightbox-close" type="button" aria-label="Cerrar imagen">×</button><img class="lightbox-image" alt=""><p class="lightbox-caption"></p>';
+  document.body.appendChild(lightbox);
+  const largeImage=lightbox.querySelector(".lightbox-image");
+  const caption=lightbox.querySelector(".lightbox-caption");
+  const closeButton=lightbox.querySelector(".lightbox-close");
+  let previousFocus=null;
+  function closeLightbox(){
+   lightbox.hidden=true;
+   largeImage.removeAttribute("src");
+   document.body.classList.remove("lightbox-open");
+   if(previousFocus?.focus)previousFocus.focus();
+  }
+  function openLightbox(source){
+   previousFocus=document.activeElement;
+   largeImage.src=source.currentSrc||source.src;
+   largeImage.alt=source.alt||"Imagen ampliada de Alya Agent";
+   caption.textContent=source.alt||"";
+   lightbox.hidden=false;
+   document.body.classList.add("lightbox-open");
+   closeButton.focus();
+  }
+  zoomableImages.forEach(img=>{
+   img.classList.add("image-zoomable");
+   img.tabIndex=0;
+   img.setAttribute("role","button");
+   img.setAttribute("aria-label",(img.alt||"Ver imagen")+" (ampliar)");
+   img.addEventListener("click",()=>openLightbox(img));
+   img.addEventListener("keydown",event=>{
+    if(event.key==="Enter"||event.key===" "){event.preventDefault();openLightbox(img);}
+   });
+  });
+  closeButton.addEventListener("click",closeLightbox);
+  lightbox.addEventListener("click",event=>{if(event.target===lightbox)closeLightbox();});
+  document.addEventListener("keydown",event=>{
+   if(!lightbox.hidden&&event.key==="Escape")closeLightbox();
+  });
+ }
+
 })();
