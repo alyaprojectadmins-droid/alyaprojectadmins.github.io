@@ -283,3 +283,143 @@ body.lightbox-open{overflow:hidden;overscroll-behavior:none}
  .lightbox-close{right:12px}
 }
 @media(prefers-reduced-motion:reduce){.image-lightbox{animation:none}.phone-screen,.story-gallery img,.history-gallery img{transition:none}}
+/*
+  ALYA PROJECT — CORRECCIÓN DEFINITIVA DEL MENÚ MÓVIL
+  Añadir al FINAL de css/style.css.
+  No requiere modificar index.html ni js/main.js.
+*/
+
+@media (max-width: 680px) {
+  .topbar {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 1000 !important;
+    overflow: visible !important;
+    isolation: isolate !important;
+  }
+
+  /* Botón discreto: transparente, sin caja morada */
+  .topbar .hamb {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 40px !important;
+    height: 40px !important;
+    min-width: 40px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    color: var(--text) !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    border: 0 !important;
+    border-radius: 50% !important;
+    box-shadow: none !important;
+    outline: none !important;
+    font-size: 27px !important;
+    line-height: 1 !important;
+    cursor: pointer !important;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .topbar .hamb:focus,
+  .topbar .hamb:focus-visible,
+  .topbar .hamb:active {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    outline: none !important;
+  }
+
+  /*
+    El menú es ABSOLUTO respecto al encabezado.
+    Así queda debajo de la barra y no depende del backdrop-filter
+    para calcular una posición fixed.
+  */
+  .topbar nav#nav {
+    display: none !important;
+    position: absolute !important;
+    top: calc(100% + 8px) !important;
+    left: 14px !important;
+    right: 14px !important;
+    width: auto !important;
+    max-width: none !important;
+    max-height: calc(100vh - 100px) !important;
+    max-height: calc(100dvh - 100px) !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain !important;
+
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    gap: 7px !important;
+
+    margin: 0 !important;
+    padding: 12px !important;
+    box-sizing: border-box !important;
+
+    background: #171229 !important;
+    background-color: #171229 !important;
+    border: 1px solid rgba(216, 135, 213, .42) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 18px 45px rgba(0, 0, 0, .58) !important;
+
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    transform: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    z-index: 1001 !important;
+  }
+
+  /* El JavaScript original añade y quita esta clase */
+  .topbar nav#nav.open {
+    display: flex !important;
+  }
+
+  .topbar nav#nav a {
+    display: flex !important;
+    align-items: center !important;
+    width: 100% !important;
+    min-height: 44px !important;
+    box-sizing: border-box !important;
+    margin: 0 !important;
+    padding: 11px 13px !important;
+
+    color: #f7f1ff !important;
+    background: rgba(255, 255, 255, .055) !important;
+    border: 1px solid rgba(255, 255, 255, .09) !important;
+    border-radius: 10px !important;
+
+    font-size: 13px !important;
+    line-height: 1.35 !important;
+    text-decoration: none !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+
+  .topbar nav#nav a:active,
+  .topbar nav#nav a.active {
+    color: #fff !important;
+    background: rgba(216, 135, 213, .19) !important;
+    border-color: rgba(216, 135, 213, .42) !important;
+  }
+
+  html[data-theme="light"] .topbar nav#nav {
+    background: #fff !important;
+    background-color: #fff !important;
+    border-color: rgba(118, 88, 214, .25) !important;
+  }
+
+  html[data-theme="light"] .topbar nav#nav a {
+    color: #251a36 !important;
+    background: rgba(118, 88, 214, .06) !important;
+    border-color: rgba(118, 88, 214, .14) !important;
+  }
+
+  .topbar .btn-nav {
+    display: none !important;
+  }
+}
