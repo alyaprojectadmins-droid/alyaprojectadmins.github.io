@@ -13,26 +13,30 @@
 <link rel="stylesheet" href="css/style.css">
 
 <style id="alya-mobile-menu-style">
-/* ALYA PROJECT — menú móvil: botón discreto y panel opaco */
+/* ALYA PROJECT — menú móvil corregido */
 @media (max-width: 680px) {
   .topbar {
     position: sticky !important;
     top: 0 !important;
-    z-index: 9000 !important;
     overflow: visible !important;
+    z-index: 10000 !important;
   }
 
-  /* El botón conserva el aspecto integrado al encabezado */
+  /* Botón integrado al encabezado: sin caja ni fondo morado */
   .topbar .hamb {
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
     width: 44px !important;
     height: 44px !important;
+    min-width: 44px !important;
     padding: 0 !important;
-    color: inherit !important;
+    margin: 0 !important;
+    color: #f5eafa !important;
     background: transparent !important;
+    background-color: transparent !important;
     border: 0 !important;
+    outline: 0 !important;
     border-radius: 50% !important;
     box-shadow: none !important;
     font-size: 27px !important;
@@ -41,37 +45,43 @@
     -webkit-tap-highlight-color: transparent;
   }
 
+  .topbar .hamb:focus,
+  .topbar .hamb:focus-visible,
   .topbar .hamb:active {
-    background: rgba(255,255,255,.08) !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    outline: none !important;
   }
 
-  /* El panel aparece debajo del encabezado y no es transparente */
+  /* El panel lo posiciona el JavaScript debajo del encabezado */
   .topbar nav#nav {
     display: none !important;
-    position: absolute !important;
-    top: calc(100% + 9px) !important;
+    position: fixed !important;
     left: 14px !important;
     right: 14px !important;
     width: auto !important;
     max-width: none !important;
-    max-height: calc(100vh - 120px) !important;
+    max-height: calc(100dvh - 100px) !important;
     overflow-y: auto !important;
+    overscroll-behavior: contain !important;
     flex-direction: column !important;
     align-items: stretch !important;
     justify-content: flex-start !important;
     gap: 7px !important;
     margin: 0 !important;
     padding: 13px !important;
+    box-sizing: border-box !important;
     background: #171027 !important;
     background-color: #171027 !important;
-    border: 1px solid rgba(220,160,230,.38) !important;
+    border: 1px solid rgba(220,160,230,.4) !important;
     border-radius: 17px !important;
-    box-shadow: 0 16px 38px rgba(0,0,0,.58) !important;
+    box-shadow: 0 16px 38px rgba(0,0,0,.62) !important;
     opacity: 1 !important;
     visibility: visible !important;
     pointer-events: auto !important;
     transform: none !important;
-    z-index: 9002 !important;
+    z-index: 2147483000 !important;
   }
 
   .topbar nav#nav.open {
@@ -88,16 +98,17 @@
     padding: 12px 14px !important;
     color: #f7eafa !important;
     background: rgba(255,255,255,.055) !important;
-    border: 1px solid rgba(255,255,255,.08) !important;
+    border: 1px solid rgba(255,255,255,.09) !important;
     border-radius: 11px !important;
     font-size: 14px !important;
     font-weight: 600 !important;
     text-decoration: none !important;
+    opacity: 1 !important;
+    visibility: visible !important;
   }
 
   .topbar nav#nav a:active {
-    background: rgba(213,145,220,.22) !important;
-    border-color: rgba(213,145,220,.55) !important;
+    background: rgba(213,145,220,.2) !important;
   }
 
   html[data-theme="light"] .topbar nav#nav {
@@ -112,9 +123,7 @@
     border-color: rgba(100,70,130,.12) !important;
   }
 
-  .topbar .btn-nav {
-    display: none !important;
-  }
+  .topbar .btn-nav { display: none !important; }
 }
 
 @media (min-width: 681px) {
@@ -706,67 +715,99 @@
 <script src="js/main.js"></script>
 
 <script id="alya-mobile-menu-script">
-/* ALYA PROJECT — navegación del menú móvil */
+/* ALYA PROJECT — menú móvil con posicionamiento directo y controlado */
 (() => {
   "use strict";
 
-  const previousButton = document.getElementById("hamb");
+  const oldButton = document.getElementById("hamb");
   const nav = document.getElementById("nav");
-  if (!previousButton || !nav) return;
+  const header = document.querySelector(".topbar");
+  if (!oldButton || !nav || !header) return;
 
-  /* Evita que los eventos antiguos de main.js dupliquen el comportamiento */
-  const button = previousButton.cloneNode(true);
-  previousButton.replaceWith(button);
+  /* Reemplaza el botón para retirar cualquier listener antiguo de main.js */
+  const button = oldButton.cloneNode(true);
+  oldButton.replaceWith(button);
 
-  const mobile = window.matchMedia("(max-width: 680px)");
+  const media = window.matchMedia("(max-width: 680px)");
+  let isOpen = false;
+
+  /* Fuerza el estilo original discreto del botón incluso si hay reglas antiguas */
+  button.type = "button";
+  button.setAttribute("aria-controls", "nav");
+  button.style.setProperty("background", "transparent", "important");
+  button.style.setProperty("background-color", "transparent", "important");
+  button.style.setProperty("border", "0", "important");
+  button.style.setProperty("box-shadow", "none", "important");
+  button.style.setProperty("outline", "none", "important");
+  button.style.setProperty("border-radius", "50%", "important");
 
   function closeMenu() {
+    isOpen = false;
     nav.classList.remove("open");
+    nav.style.setProperty("display", "none", "important");
     button.textContent = "☰";
     button.setAttribute("aria-label", "Abrir menú");
     button.setAttribute("aria-expanded", "false");
   }
 
   function openMenu() {
-    if (!mobile.matches) return;
+    if (!media.matches) return;
+
+    const headerRect = header.getBoundingClientRect();
+    const top = Math.max(8, Math.round(headerRect.bottom + 8));
+
+    nav.style.setProperty("position", "fixed", "important");
+    nav.style.setProperty("top", top + "px", "important");
+    nav.style.setProperty("left", "14px", "important");
+    nav.style.setProperty("right", "14px", "important");
+    nav.style.setProperty("width", "auto", "important");
+    nav.style.setProperty("z-index", "2147483000", "important");
+    nav.style.setProperty("display", "flex", "important");
+
     nav.classList.add("open");
+    isOpen = true;
+
     button.textContent = "×";
     button.setAttribute("aria-label", "Cerrar menú");
     button.setAttribute("aria-expanded", "true");
   }
 
-  button.type = "button";
-  button.setAttribute("aria-controls", "nav");
-
   button.addEventListener("click", (event) => {
     event.preventDefault();
     event.stopPropagation();
-    nav.classList.contains("open") ? closeMenu() : openMenu();
+    if (isOpen) closeMenu();
+    else openMenu();
   });
 
-  /* Al tocar Equipo, Tutoriales, Inicio, etc., el ancla lleva a esa sección */
+  /* Los enlaces conservan sus anclas originales y cierran el panel */
   nav.querySelectorAll('a[href^="#"]').forEach((link) => {
     link.addEventListener("click", () => closeMenu());
   });
 
-  /* Cerrar al tocar fuera del panel */
   document.addEventListener("click", (event) => {
-    if (
-      nav.classList.contains("open") &&
-      !nav.contains(event.target) &&
-      !button.contains(event.target)
-    ) {
+    if (isOpen && !nav.contains(event.target) && !button.contains(event.target)) {
       closeMenu();
     }
   });
 
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") closeMenu();
+    if (event.key === "Escape" && isOpen) closeMenu();
   });
 
   window.addEventListener("resize", () => {
-    if (!mobile.matches) closeMenu();
+    if (!media.matches) closeMenu();
+    else if (isOpen) openMenu();
   });
+
+  if (media.addEventListener) {
+    media.addEventListener("change", () => {
+      if (!media.matches) closeMenu();
+    });
+  } else if (media.addListener) {
+    media.addListener(() => {
+      if (!media.matches) closeMenu();
+    });
+  }
 
   closeMenu();
 })();
