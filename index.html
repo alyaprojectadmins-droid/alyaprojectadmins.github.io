@@ -7,6 +7,71 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<style id="alya-mobile-menu-style">
+
+/* Alya Project · navegación móvil integrada */
+@media (max-width: 680px) {
+  .topbar { position: sticky; top: 0; z-index: 1200; isolation: isolate; }
+  .topbar .hamb {
+    display: inline-grid !important; place-items: center;
+    width: 46px; height: 46px; flex: 0 0 46px; padding: 0;
+    border: 1px solid rgba(244,177,231,.62); border-radius: 14px;
+    color: #fff; background: linear-gradient(145deg,#87549b,#39264f);
+    box-shadow: 0 5px 20px rgba(205,123,211,.3), inset 0 1px rgba(255,255,255,.16);
+    font-size: 23px; line-height: 1; cursor: pointer;
+    -webkit-tap-highlight-color: transparent; position: relative; z-index: 1203;
+  }
+  .topbar .hamb:active { transform: scale(.95); }
+  .topbar nav {
+    display: none !important; position: fixed !important;
+    top: calc(76px + env(safe-area-inset-top, 0px)) !important;
+    left: 5vw !important; right: 5vw !important; width: auto !important;
+    max-height: calc(100dvh - 100px - env(safe-area-inset-top, 0px));
+    overflow-y: auto; overscroll-behavior: contain;
+    flex-direction: column !important; align-items: stretch !important;
+    gap: 7px !important; padding: 13px !important;
+    border: 1px solid rgba(226,165,232,.42) !important; border-radius: 19px;
+    background: rgba(23,16,40,.985) !important;
+    box-shadow: 0 20px 55px rgba(0,0,0,.62),0 0 30px rgba(204,125,220,.2);
+    -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+    z-index: 1202;
+  }
+  html[data-theme="light"] .topbar nav {
+    background: rgba(250,245,253,.99) !important;
+    border-color: rgba(117,75,144,.28) !important;
+    box-shadow: 0 20px 55px rgba(45,25,60,.22);
+  }
+  .topbar nav.open { display: flex !important; animation: alyaNavIn .18s ease-out both; }
+  .topbar nav a {
+    display: flex !important; align-items: center; min-height: 46px;
+    padding: 11px 14px !important; border-radius: 12px;
+    border: 1px solid rgba(255,255,255,.075);
+    background: rgba(255,255,255,.055);
+    color: #f8eafa !important; font-size: 14px !important;
+    font-weight: 600; text-decoration: none;
+  }
+  html[data-theme="light"] .topbar nav a {
+    color: #30213d !important; background: rgba(110,75,140,.06);
+    border-color: rgba(80,50,100,.1);
+  }
+  .topbar nav a:active { background: rgba(206,130,210,.25); border-color: #d99bd7; }
+  .topbar .btn-nav { display: none !important; }
+  .alya-menu-backdrop {
+    display: none; position: fixed; inset: 0; z-index: 1199;
+    background: rgba(7,5,14,.48); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px);
+  }
+  .alya-menu-backdrop.open { display: block; }
+}
+@keyframes alyaNavIn {
+  from { opacity: 0; transform: translateY(-8px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@media (min-width: 681px) {
+  .topbar .hamb { display: none !important; }
+  .topbar nav { display: flex !important; }
+}
+
+</style>
 </head>
 <body>
 <div class="intro-screen" id="introScreen" aria-label="Bienvenida a Alya Agent"><div class="intro-content"><div class="intro-logo-wrap"><img id="introLogo" src="assets/images/alya-logo.png" alt="Logo de Alya Agent"><div class="intro-logo-fallback">A✦</div></div><div class="intro-kicker">✦ UNA NUEVA EXPERIENCIA TE ESPERA ✦</div><h1>ALYA AGENT</h1><p>🌸 𝑨𝒍𝒚𝒂 ┆ 𝑃𝒓𝑜𝒋𝒆𝒄𝒕 🌸</p><p class="intro-subline">Tecnología, creatividad y nuevas posibilidades para Android.</p><button class="intro-skip-btn" id="introSkipBtn" type="button">Entrar a Alya <span>↗</span></button><div class="intro-footnote">EXPLORA · DESCUBRE · CONECTA</div></div></div>
@@ -84,6 +149,137 @@
  <div class="story-gallery app-gallery"><img src="assets/images/app-screen-01.png" alt="Captura de Alya Agent 1"><img src="assets/images/app-screen-02.png" alt="Captura de Alya Agent 2"><img src="assets/images/app-screen-03.png" alt="Captura de Alya Agent 3"></div></div>
  <div class="history-expanded reveal"><div class="history-copy"><div class="card-kicker">AYER · HOY · MAÑANA</div><h3>Una idea que decidió ir más lejos.</h3>
  <p>Todo comenzó con una idea 💡: imaginamos una asistente de inteligencia artificial que no se limitara a responder, sino que pudiera integrarse con más profundidad al teléfono. Primero fue un proyecto personal; después, al descubrir su potencial, decidimos compartirlo para que llegara mucho más lejos.</p>
+ <p>Así nació Alya Agent, inspirada en la personalidad de Alya Kujou. Hoy compartimos novedades en nuestro canal de WhatsApp y contamos con una comunidad donde las personas conversan, preguntan y juegan. ¡Es una comunidad muy querida! 🤪 Te invitamos a leer sus reglas y participar con respeto.</p>
+ <p>El presente está centrado en seguir mejorando la experiencia Android. A futuro nos gustaría explorar su llegada a PC, pero primero queremos llevar la versión Android a todo su potencial.</p></div>
+ <div class="history-gallery"><img src="assets/images/alya-kujou.png" alt="Alya Kujou"><img src="assets/images/alya-logo.png" alt="Logo Alya Agent"></div></div>
+ <div class="roadmap-grid reveal"><article class="roadmap-card"><div class="card-kicker">EN ESTA VERSIÓN</div><h3>Funciones nuevas disponibles</h3><ul id="newFeaturesList"></ul></article><article class="roadmap-card"><div class="card-kicker">LO QUE VIENE</div><h3>Funciones para próximas actualizaciones</h3><ul id="upcomingFeaturesList"></ul></article></div>
+</section>
+
+<section class="developers section" id="developers">
+ <div class="section-head reveal"><div><div class="eyebrow">EQUIPO ALYA AGENT</div><h2>Las personas<br><span>detrás del proyecto.</span></h2></div><p>Una pasarela para conocer a las 11 personas que forman parte del equipo.</p></div>
+ <div class="developer-stage reveal"><button class="developer-arrow" id="devPrev" aria-label="Desarrollador anterior">‹</button><div class="developer-viewport"><div class="developer-track" id="developerTrack"></div></div><button class="developer-arrow" id="devNext" aria-label="Siguiente desarrollador">›</button></div>
+ <div class="developer-dots" id="developerDots" aria-label="Seleccionar desarrollador"></div>
+ <article class="developer-words reveal"><div class="eyebrow">UNA VOZ DEL EQUIPO</div><h3 id="quoteName">Nombre del desarrollador</h3><p id="quoteText">Aquí puedes escribir unas palabras de uno de los desarrolladores de Alya Agent.</p></article>
+</section>
+
+<section class="release section" id="download">
+ <div class="release-bg"></div><div class="release-content reveal"><div class="eyebrow">03 — DESCARGA OFICIAL</div><h2>Una sola versión.<br><em>La más reciente.</em></h2><p>Encuentra aquí el APK de la última actualización disponible. Se mantendrá un único enlace para evitar confusiones con versiones anteriores.</p>
+ <div class="release-box"><div class="apk-icon">A<span>✦</span></div><div class="apk-info"><small>ALYA AGENT · ANDROID</small><b id="versionName">Última actualización</b><span id="versionInfo">Versión vigente · APK oficial</span></div><a class="btn btn-primary" data-link="latest-apk" href="#">Descargar APK <span>↓</span></a></div>
+ <div class="release-warning">◇ Descarga únicamente desde este enlace oficial. Antes de instalar, verifica que el archivo corresponda al proyecto.</div>
+ </div>
+</section>
+
+<section class="tutorials section" id="tutorials">
+ <div class="section-head reveal"><div><div class="eyebrow">04 — CENTRO DE APRENDIZAJE</div><h2>Aprende a configurar<br><span>tu experiencia.</span></h2></div><p>Tutoriales en vídeo para acompañarte desde la configuración inicial hasta las integraciones de Alya Agent.</p></div>
+ <div class="tutorial-layout reveal">
+  <div class="tutorial-list">
+   <article class="tutorial-group">
+    <div class="tutorial-group-head"><span class="tutorial-symbol">✧</span><div><small>CONFIGURACIÓN · GEMINI</small><h3>Conectar Gemini con Alya Agent</h3><p>Dos partes, un mismo recorrido de configuración.</p></div></div>
+    <div class="tutorial-parts"><button class="tutorial-part tutorial-select" data-tutorial="gemini-create" type="button"><span>01</span><span><b>Crear una API Key de Gemini</b><small>Genera tu clave en Google AI Studio.</small></span><strong>▶</strong></button><button class="tutorial-part tutorial-select" data-tutorial="gemini-apply" type="button"><span>02</span><span><b>Aplicar la clave en Alya Agent</b><small>Configura la integración dentro de la aplicación.</small></span><strong>▶</strong></button></div>
+    <a class="tutorial-external" href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer">Abrir Google AI Studio para crear la API Key ↗</a>
+   </article>
+   <button class="tutorial-card tutorial-select" data-tutorial="fish" type="button"><div class="tutorial-art fish-art"><span>〰</span><small>FISH AUDIO</small></div><div class="tutorial-body"><small>VOZ · CONFIGURACIÓN</small><h3>Crear una API Key de Fish Audio</h3><p>Aprende a preparar la clave para la integración de voz.</p><span class="watch">VER TUTORIAL ↗</span></div></button>
+   <button class="tutorial-card tutorial-select" data-tutorial="play-protect" type="button"><div class="tutorial-art protect-art"><span>◇</span><small>ANDROID · SEGURIDAD</small></div><div class="tutorial-body"><small>INSTALACIÓN</small><h3>Entender el aviso de Play Protect</h3><p>Comprueba el origen del APK, su autenticidad y las opciones de instalación seguras.</p><span class="watch">VER GUÍA ↗</span></div></button>
+   <button class="tutorial-card tutorial-select" data-tutorial="full" type="button"><div class="tutorial-art full-art"><span>▶</span><small>GUÍA COMPLETA</small></div><div class="tutorial-body"><small>RECORRIDO GENERAL</small><h3>Conoce la configuración de Alya Agent</h3><p>Un recorrido general por los tutoriales y herramientas del proyecto.</p><span class="watch">VER TUTORIAL ↗</span></div></button>
+  </div>
+  <div class="tutorial-player reveal" id="tutorialPlayer">
+   <div class="player-heading"><div><div class="eyebrow">CENTRO DE TUTORIALES</div><h3 id="playerTitle">Elige un tutorial para comenzar</h3></div><span class="player-status">ALYA LEARNING</span></div>
+   <div class="player-screen"><video id="tutorialVideo" hidden controls playsinline preload="metadata"></video><iframe id="tutorialFrame" hidden title="Tutorial oficial de Alya Agent" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe><div class="player-empty" id="playerEmpty"><span>▶</span><b>Tu tutorial aparecerá aquí</b><small>Selecciona una guía de la lista. Si aún no tiene vídeo integrado, podrás abrir su publicación en YouTube.</small><a id="tutorialYoutubeFallback" href="#" target="_blank" rel="noopener noreferrer" hidden>Ver tutorial en YouTube ↗</a></div></div>
+   <div class="player-foot"><span id="playerDescription">Los vídeos se reproducen en este espacio cuando eliges una guía.</span><a id="playerYoutubeLink" href="#" target="_blank" rel="noopener noreferrer" hidden>Ver en YouTube ↗</a></div>
+  </div>
+ </div>
+</section>
+
+<section class="support-project section" id="support-project">
+ <div class="support-project-panel reveal"><div class="support-project-copy"><div class="eyebrow">APOYA EL DESARROLLO</div><h2>Ayúdanos a llevar<br><em>Alya más lejos.</em></h2><p>Alya Agent crece gracias al tiempo, las ideas y el esfuerzo de quienes forman parte del proyecto. Si deseas contribuir a su continuidad, puedes apoyar voluntariamente su desarrollo.</p><small>Las contribuciones son voluntarias y se destinarán al sostenimiento y evolución del proyecto.</small></div><div class="support-project-action"><div class="support-star">✦</div><b>Apoyar a Alya Agent</b><p>Tu aporte ayuda a impulsar nuevas mejoras, herramientas e infraestructura.</p><a class="btn btn-primary" data-link="paypal" href="#">Apoyar mediante PayPal ↗</a></div></div>
+</section>
+
+<section class="community section" id="community">
+ <div class="section-head reveal"><div><div class="eyebrow">05 — COMUNIDAD</div><h2>Un proyecto.<br><span>Muchas conexiones.</span></h2></div><p>Elige dónde quieres acompañar las novedades, conversar con otros miembros o seguir las publicaciones de Alya Agent.</p></div>
+ <div class="community-grid">
+  <article class="community-card social-card reveal"><div class="community-icon">♪</div><div><small>REDES SOCIALES</small><h3>Sigue a Alya Agent</h3><p>Contenido, noticias y publicaciones del proyecto.</p></div><div class="link-stack"><a data-link="tiktok" href="#">TikTok <span>↗</span></a><a data-link="instagram" href="#">Instagram <span>↗</span></a></div></article>
+  <article class="community-card whatsapp-card reveal"><div class="community-icon">◉</div><div><small>WHATSAPP</small><h3>Comunidad oficial</h3><p>Selecciona el espacio al que deseas unirte.</p></div><div class="link-stack"><a data-link="whatsapp-server-1" href="#">Servidor 1 <span>↗</span></a><a data-link="whatsapp-server-2" href="#">Servidor 2 <span>↗</span></a><a data-link="whatsapp-channel" href="#">Canal <span>↗</span></a></div></article>
+ </div>
+</section>
+
+<section class="feedback section" id="feedback">
+ <div class="feedback-panel reveal"><div class="feedback-copy"><div class="eyebrow">06 — TU VOZ CUENTA</div><h2>Ayúdanos a<br><em>seguir mejorando.</em></h2><p>¿Encontraste un problema? ¿Tienes una idea? Comparte tus sugerencias o envía un reporte para que el equipo pueda revisarlo.</p><div class="feedback-mark">✦</div></div>
+  <div class="feedback-actions"><a class="feedback-option" data-link="suggestions" href="#"><span class="feedback-icon">✧</span><span><b>Enviar sugerencia</b><small>Comparte una idea o mejora.</small></span><strong>↗</strong></a><a class="feedback-option" data-link="reports" href="#"><span class="feedback-icon">⚑</span><span><b>Reportar un problema</b><small>Informa sobre un error o inconveniente.</small></span><strong>↗</strong></a><a class="feedback-option" data-link="support" href="#"><span class="feedback-icon">?</span><span><b>Contactar soporte</b><small>Solicita ayuda sobre Alya Agent.</small></span><strong>↗</strong></a><a class="feedback-option support-direct" data-link="support-whatsapp" href="#"><span class="feedback-icon">☏</span><span><b>Support Desk · Atención directa</b><small>Habla por WhatsApp con un administrador para resolver dudas o aportar ideas.</small></span><strong>↗</strong></a><p class="form-note">Los formularios y el WhatsApp de soporte se conectan mediante enlaces configurables en js/config.js.</p></div>
+ </div>
+</section>
+</main>
+<footer class="footer"><div class="footer-top"><a class="logo" href="#home"><img class="brand-logo" src="assets/images/alya-logo.png" alt="Logo Alya Agent"><span>ALYA <b>AGENT</b><small>🌸 𝑨𝒍𝒚𝒂 ┆ 𝑃𝑟𝑜𝑗𝒆𝒄𝒕 🌸</small></span></a><span class="footer-motto">Una experiencia en constante evolución. <i>✦</i></span><a class="back-top" href="#home">VOLVER ARRIBA ↑</a></div><div class="footer-bottom"><span>© <span id="year"></span> Alya Agent · 🌸 Alya Project.</span><span class="signature">˚₊‧꒰ა ✨🌟💫 Roymar 💫🌟✨ ໒꒱‧₊˚</span><span>Hecho para la comunidad.</span></div></footer>
+<div class="toast" id="toast">Enlace pendiente de configurar.</div>
+<script src="js/config.js"></script><script src="js/main.js"></script>
+<script id="alya-mobile-menu-script">
+
+/* Alya Project · menú móvil */
+(() => {
+  "use strict";
+  const oldButton = document.getElementById("hamb");
+  const nav = document.getElementById("nav");
+  if (!oldButton || !nav) return;
+
+  // Reemplazar el botón elimina posibles listeners antiguos o duplicados.
+  const button = oldButton.cloneNode(true);
+  oldButton.replaceWith(button);
+
+  const backdrop = document.createElement("div");
+  backdrop.className = "alya-menu-backdrop";
+  backdrop.setAttribute("aria-hidden", "true");
+  document.body.appendChild(backdrop);
+
+  const mobile = window.matchMedia("(max-width: 680px)");
+  button.type = "button";
+  button.setAttribute("aria-controls", "nav");
+  button.setAttribute("aria-expanded", "false");
+
+  function closeMenu(returnFocus = false) {
+    nav.classList.remove("open");
+    backdrop.classList.remove("open");
+    button.textContent = "☰";
+    button.setAttribute("aria-label", "Abrir menú");
+    button.setAttribute("aria-expanded", "false");
+    document.body.classList.remove("alya-menu-open");
+    if (returnFocus) button.focus({ preventScroll: true });
+  }
+
+  function openMenu() {
+    if (!mobile.matches) return;
+    nav.classList.add("open");
+    backdrop.classList.add("open");
+    button.textContent = "×";
+    button.setAttribute("aria-label", "Cerrar menú");
+    button.setAttribute("aria-expanded", "true");
+    document.body.classList.add("alya-menu-open");
+  }
+
+  button.addEventListener("click", (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    nav.classList.contains("open") ? closeMenu() : openMenu();
+  });
+
+  backdrop.addEventListener("click", () => closeMenu());
+  nav.querySelectorAll('a[href^="#"]').forEach((link) => {
+    link.addEventListener("click", () => closeMenu());
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && nav.classList.contains("open")) {
+      closeMenu(true);
+    }
+  });
+
+  window.addEventListener("resize", () => {
+    if (!mobile.matches) closeMenu();
+  });
+
+  closeMenu();
+})();
+
+</script>
+</body></html>ligencia artificial que no se limitara a responder, sino que pudiera integrarse con más profundidad al teléfono. Primero fue un proyecto personal; después, al descubrir su potencial, decidimos compartirlo para que llegara mucho más lejos.</p>
  <p>Así nació Alya Agent, inspirada en la personalidad de Alya Kujou. Hoy compartimos novedades en nuestro canal de WhatsApp y contamos con una comunidad donde las personas conversan, preguntan y juegan. ¡Es una comunidad muy querida! 🤪 Te invitamos a leer sus reglas y participar con respeto.</p>
  <p>El presente está centrado en seguir mejorando la experiencia Android. A futuro nos gustaría explorar su llegada a PC, pero primero queremos llevar la versión Android a todo su potencial.</p></div>
  <div class="history-gallery"><img src="assets/images/alya-kujou.png" alt="Alya Kujou"><img src="assets/images/alya-logo.png" alt="Logo Alya Agent"></div></div>
